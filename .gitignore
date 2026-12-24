@@ -1,0 +1,14 @@
+# 构建产物（可由 BatteryTray.py 重新打包）
+build/
+dist/
+*.exe
+*.dll
+*.ico
+*.spec
+
+# 运行数据
+battery_log.csv
+*.log
+
+# WorkBuddy 画布元数据
+*.miora
