@@ -6,6 +6,13 @@
 
 联想电脑管家的桌面工具栏（DeskBand）常驻 `explorer.exe` 进程内，曾导致本机 `explorer.exe` 私有内存涨到 4.8 GB、句柄 3500+。分析提取出的 `QuickDeskBand_x64.dll`、`ThinkPowerPlugin.dll`、`WrapPlugin.dll` 后，确认真正下发电池充电模式的是联想插件总线上的一个动作调用，于是把这部分能力剥离成独立进程。
 
+## 适用机型
+
+- **已实测**：ThinkBook 15 G3 ITL（Machine Type `21A5`，11th Gen Intel Core i5-1155G7，BIOS `HRCN11WW V1.08`，联想电脑管家 `5.1.150.11202`），养护 / 常规 / 快充三种模式均可用。
+- **同系列**：ThinkBook 15 G3 / 14 G3 等（含 ITL / ABA / ACL 等 Intel、AMD 变体）共用同一套联想电源管理插件与驱动，通常可直接使用；但具体模式取决于该机型的 BIOS 与电源管理驱动支持情况（联想官方说明：若电脑管家电池设置里只有「常规 / 快充」而无「养护」，则该机型不支持养护模式）。
+- **其他机型**：电量、健康度、实时电参数、低电量提醒、主题与 CSV 记录等通用功能在任何 Windows 笔记本上都能用；仅「充电模式切换」依赖联想电源管理插件。
+- **自测方法**：先看 `C:\Program Files (x86)\Lenovo\PCManager\` 下是否存在 `WrapPlugin.dll`，再看注册表 `HKCU\SOFTWARE\Lenovo\iMController\Contracts\SystemManagement.BatteryMgmt` 是否有 `BatteryChargeMode` 值；两者都在，基本即可切换。
+
 ## 功能
 
 - **充电模式**：养护 / 常规 / 快充，右键菜单一键切换，带勾选状态。
